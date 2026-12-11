@@ -31,7 +31,7 @@ const showErr=m=>{document.getElementById('app').innerHTML='<p style="padding:16
 window.onerror=m=>showErr(m);window.onunhandledrejection=e=>showErr(e.reason&&e.reason.message||e.reason);
 if(typeof supabase==='undefined')showErr('bibliothèque Supabase non chargée');
 const SB=supabase.createClient('https://dmyrzkwpbbsyiwfdxwcr.supabase.co','sb_publishable_z62MSphI2cCiZ7l9zGFrUw_PRMMz3BK');
-const P=new URLSearchParams(location.search),ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};const T=P.get('c')||(P.has('coach')?null:ls('ctoken')),A=document.getElementById('app'),K0=T?'cl_'+T:'coach';
+const P=new URLSearchParams(location.search),ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};const T=P.has('coach')?null:ls('ctoken'),A=document.getElementById('app'),K0=T?'cl_'+T:'coach';
 const ld=()=>{try{return JSON.parse(localStorage.getItem(K0)||'{}')}catch(e){return{}}};
 const S0=ld();let D,C=null,CD=null,CL=[],tab=S0.tab||(T?'s':'c'),op=S0.op||null;
 const sv=()=>{try{localStorage.setItem(K0,JSON.stringify({cid:C&&C.id,tab,op}))}catch(e){}};
@@ -95,9 +95,9 @@ async function pick(id,keep){const[c,s,l,m]=await Promise.all([SB.from('clients'
 C=c.data;if(!C){tab='c';sv();return RK()}CD={s:s.data,l:l.data,m:m.data};UM=UM.filter(x=>x.client_id!=id).concat(CD.m.filter(x=>x.sender!='coach'));if(!keep)tab='s';if(!CL.length)CL=(await SB.from('clients').select('*').order('name')).data;sv();K()}
 function K(){const un=id=>UM.filter(m=>m.client_id==id&&Date.parse(m.created)>seen('c_'+id)).length,tot=CL.reduce((a,c)=>a+un(c.id),0),N=nv([['c','Clients',tot],['s','Séances'],['a','Calendrier'],['m','Messages',C&&tab!='m'?un(C.id):0],['k','Suivi']]);if(tab=='m'&&C)mark('c_'+C.id);
 if(tab=='c'||!C){A.innerHTML=hd('Clients')+CL.map(c=>`<div class=c onclick="pick('${c.id}')"><div class=rw><div class=ic>👤</div><b class=fl>${esc(c.name)}</b>${un(c.id)?`<u class=ub>${un(c.id)}</u>`:''}<span class=mu>›</span></div></div>`).join('')+`<div class=c><b>Nouveau client</b><input id=nn placeholder="Nom du client"><button class=big onclick="addC()">Ajouter</button></div><button class=b0 onclick="pushOn()">🔔 Activer les notifications</button><button class=b0 onclick="SB.auth.signOut().then(()=>{C=null;R()})">Déconnexion</button>`+N;return}
-const link=location.origin+'/?c='+C.token;
+const link=location.origin+'/';
 A.innerHTML=hd(esc(C.name))+(tab=='m'?msgs(CD.m,'coach')+box():tab=='a'?cal(CD.s,cc):tab=='k'?suivi(CD.s,CD.l):hero(CD.s,CD.l)+CD.s.map(x=>`<div class=c><div class=rw><div class=ic>${esc(x.icon)}</div><div class=fl><b>${esc(x.title)}</b><div class=mu>${fd(x.date)}${KL(x)}</div></div></div><div class=rw style="margin-top:6px"><button class=b0 onclick="dup('${x.id}')">Dupliquer +7 j</button><button class="b0 rd" onclick="del('${x.id}')">Supprimer</button></div></div>`).join('')+
-`${ed()}<div class=c><div class=mu>Code d’accès du client</div><b style="font-size:26px;letter-spacing:4px">${esc(C.code)}</b><div class=mu style="margin-top:10px">Lien direct</div><input readonly value="${link}" onclick="this.select()"></div><button class="b0 rd" onclick="delC('${C.id}')">Supprimer ce client</button>`)+N}
+`${ed()}<div class=c><div class=mu>Code d’accès du client</div><b style="font-size:26px;letter-spacing:4px">${esc(C.code)}</b><div class=mu style="margin-top:10px">Lien de l’appli (à envoyer avec le code)</div><input readonly value="${link}" onclick="this.select()"></div><button class="b0 rd" onclick="delC('${C.id}')">Supprimer ce client</button>`)+N}
 const LB=s=>s.split('|').map(x=>x.trim());
 const LIB={
 Pectoraux:{salle:LB("Développé couché barre|Développé couché machine|Développé couché haltères|Développé incliné haltères|Développé incliné barre|Développé incliné machine|Développé décliné|Pec deck|Écartés poulie vis-à-vis|Écartés haltères|Dips pectoraux|Pull-over poulie"),pdc:LB("Pompes|Pompes sur genoux|Pompes inclinées (mains surélevées)|Pompes déclinées (pieds surélevés)|Pompes diamant|Pompes archer|Dips sur chaise"),maison:LB("Développé couché haltères au sol|Écartés haltères au sol|Pompes avec élastique|Développé élastique debout|Écartés élastique|Pull-over haltère")},
