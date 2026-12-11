@@ -11,9 +11,12 @@ input,textarea,select{width:100%;background:var(--in);border:0;border-radius:10p
 .r{display:grid;grid-template-columns:24px 1fr 1fr 1fr 30px;gap:6px;align-items:center}.r input{text-align:center;padding:8px 2px}
 button.p{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 14px;font-weight:700}button.b0{background:none;border:0;color:var(--ac);font-weight:600;padding:6px 0}
 .m{max-width:80%;padding:9px 12px;border-radius:14px;margin:6px 0;background:var(--in)}.m.me{background:var(--ac);color:#fff;margin-left:auto}.row{display:flex;gap:8px}
-</style></head><body><div id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</style></head><body><div id="app"><p style="padding:20px;opacity:.6">Chargement…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const showErr=m=>{document.getElementById('app').innerHTML='<p style="padding:16px;color:#ff6b35">Erreur : '+String(m).replace(/</g,'&lt;')+'</p>'};
+window.onerror=(m)=>showErr(m);window.onunhandledrejection=e=>showErr(e.reason&&e.reason.message||e.reason);
+if(typeof supabase==='undefined')showErr('bibliothèque Supabase non chargée');
 const SB=supabase.createClient('https://dmyrzkwpbbsyiwfdxwcr.supabase.co','sb_publishable_z62MSphI2cCiZ7l9zGFrUw_PRMMz3BK');
 const T=new URLSearchParams(location.search).get('c'),A=document.getElementById('app');
 let D,tab='s',op=null,C=null,CD=null;
